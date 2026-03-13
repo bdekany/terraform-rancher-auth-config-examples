@@ -36,7 +36,7 @@ data "rancher2_role_template" "roles" {
 resource "rancher2_cluster_role_template_binding" "group_role_binding" {
   for_each = local.role_bindings_map
 
-  name = "${replace(replace(replace(each.value.group_id, ":", "-"),"/", "-"),"_","-")}-${each.value.role_id}"
+  name = "${lower(replace(replace(replace(each.value.group_id, ":", "-"),"/", "-"),"_","-"))}-${each.value.role_id}"
   cluster_id = data.rancher2_cluster.k8s_cluster.id
   role_template_id = each.value.role_id
   group_principal_id = each.value.group_id
